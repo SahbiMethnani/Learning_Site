@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCode - Cours Gratuits de Programmation et Mathématiques</title>
+    <meta name="description" content="Cours gratuits de mathématiques, Java, JavaScript et Python. Apprenez à programmer gratuitement avec des tutoriels détaillés.">
+    <meta name="keywords" content="cours gratuits, programmation, mathématiques, Java, JavaScript, Python, tutoriel">
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXXX"
+            crossorigin="anonymous"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #87CEEB 0%, #4682B4 50%, #1E90FF 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 0;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #e6f3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4, #45B7D1);
+            background-size: 200% 200%;
+            color: white;
+            padding: 1.2rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 25px rgba(69, 183, 209, 0.4);
+            animation: fadeInUp 1s ease-out 0.6s both, gradientShift 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(69, 183, 209, 0.6);
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            margin: 3rem 0;
+            padding: 3rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            animation: slideInUp 0.8s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-size: 3rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #45B7D1, #4ECDC4);
+            border-radius: 2px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .course-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(45deg, #45B7D1, #4ECDC4, #FF6B6B);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border-color: #45B7D1;
+        }
+
+        .course-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        .math-icon { background: linear-gradient(45deg, #667eea, #764ba2); }
+        .java-icon { background: linear-gradient(45deg, #f093fb, #f5576c); }
+        .js-icon { background: linear-gradient(45deg, #4facfe, #00f2fe); }
+        .python-icon { background: linear-gradient(45deg, #43e97b, #38f9d7); }
+
+        .course-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .course-card p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .pdf-upload-area {
+            border: 3px dashed #45B7D1;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+            background: rgba(69, 183, 209, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .pdf-upload-area:hover {
+            border-color: #4ECDC4;
+            background: rgba(78, 205, 196, 0.1);
+        }
+
+        .pdf-upload-area.dragover {
+            border-color: #FF6B6B;
+            background: rgba(255, 107, 107, 0.1);
+            transform: scale(1.02);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-button {
+            background: linear-gradient(45deg, #45B7D1, #4ECDC4);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 1rem;
+        }
+
+        .upload-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(69, 183, 209, 0.3);
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 10px;
+            margin-top: 1rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #45B7D1;
+            box-shadow: 0 0 20px rgba(69, 183, 209, 0.2);
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .submit-button {
+            background: linear-gradient(45deg, #45B7D1, #4ECDC4);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 25px rgba(69, 183, 209, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-button:hover::before {
+            left: 100%;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(69, 183, 209, 0.4);
+        }
+
+        .submit-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            display: none;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        .error-message {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .ad-container {
+            margin: 3rem 0;
+            text-align: center;
+            min-height: 250px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #dee2e6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(69, 183, 209, 0.1), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .ad-placeholder {
+            color: #6c757d;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(44, 62, 80, 0.9) 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #45B7D1;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 10px;
+            padding: 0.7rem;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                border-radius: 0 0 20px 20px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu a {
+                color: #333;
+                padding: 1rem 2rem;
+                border-bottom: 1px solid #eee;
+                border-radius: 10px;
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .content-section {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.1; }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #45B7D1, #4ECDC4);
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🎓 EduCode</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#accueil">🏠 Accueil</a></li>
+                <li><a href="#cours">📚 Cours</a></li>
+                <li><a href="#about">ℹ️ À propos</a></li>
+                <li><a href="#contact">📧 Contact</a></li>
+            </ul>
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="accueil">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Apprenez Gratuitement</h1>
+                    <p>🧮 Mathématiques • ☕ Java • 🌐 JavaScript • 🐍 Python</p>
+                    <a href="#cours" class="cta-button">🚀 Commencer maintenant</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- AdSense - Bannière horizontale -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+                 data-ad-slot="XXXXXXXXXX"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <div class="ad-placeholder">📢 Emplacement publicitaire AdSense</div>
+        </div>
+
+        <section class="content-section container" id="cours">
+            <h2 class="section-title">Nos Cours</h2>
+            
+            <div class="courses-grid">
+                <!-- Cours de Mathématiques -->
+                <div class="course-card" data-course="math">
+                    <div class="course-icon math-icon">📊</div>
+                    <h3>Mathématiques</h3>
+                    <p>Algèbre, géométrie, calcul et statistiques expliqués simplement avec des PDF interactifs.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="pdf-upload-area" data-course-type="math">
+                        <p>📎 Glissez-déposez vos fichiers PDF de cours de mathématiques ici</p>
+                        <input type="file" class="file-input" accept=".pdf" multiple>
+                        <button class="upload-button" onclick="this.previousElementSibling.click()">
+                            📂 Choisir des fichiers
+                        </button>
+                        <div class="uploaded-files"></div>
+                    </div>
+                </div>
+
+                <!-- Cours de Java -->
+                <div class="course-card" data-course="java">
+                    <div class="course-icon java-icon">☕</div>
+                    <h3>Java</h3>
+                    <p>Programmation orientée objet, syntaxe et concepts fondamentaux avec documentation PDF.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="pdf-upload-area" data-course-type="java">
+                        <p>📎 Glissez-déposez vos fichiers PDF de cours Java ici</p>
+                        <input type="file" class="file-input" accept=".pdf" multiple>
+                        <button class="upload-button" onclick="this.previousElementSibling.click()">
+                            📂 Choisir des fichiers
+                        </button>
+                        <div class="uploaded-files"></div>
+                    </div>
+                </div>
+
+                <!-- Cours de JavaScript -->
+                <div class="course-card" data-course="js">
+                    <div class="course-icon js-icon">🌐</div>
+                    <h3>JavaScript</h3>
+                    <p>Développement web interactif, DOM et programmation événementielle via PDFs détaillés.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="pdf-upload-area" data-course-type="js">
+                        <p>📎 Glissez-déposez vos fichiers PDF de cours JavaScript ici</p>
+                        <input type="file" class="file-input" accept=".pdf" multiple>
+                        <button class="upload-button" onclick="this.previousElementSibling.click()">
+                            📂 Choisir des fichiers
+                        </button>
+                        <div class="uploaded-files"></div>
+                    </div>
+                </div>
+
+                <!-- Cours de Python -->
+                <div class="course-card" data-course="python">
+                    <div class="course-icon python-icon">🐍</div>
+                    <h3>Python</h3>
+                    <p>Syntaxe simple, data science et développement d'applications avec supports PDF complets.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="pdf-upload-area" data-course-type="python">
+                        <p>📎 Glissez-déposez vos fichiers PDF de cours Python ici</p>
+                        <input type="file" class="file-input" accept=".pdf" multiple>
+                        <button class="upload-button" onclick="this.previousElementSibling.click()">
+                            📂 Choisir des fichiers
+                        </button>
+                        <div class="uploaded-files"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualiseur PDF -->
+            <div id="pdfViewer" style="display: none; margin-top: 2rem;">
+                <h3 id="pdfTitle" style="margin-bottom: 1rem; color: #2c3e50;"></h3>
+                <iframe class="pdf-viewer" id="pdfFrame"></iframe>
+                <button onclick="closePdfViewer()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    ❌ Fermer
+                </button>
+            </div>
+        </section>
+
+        <!-- AdSense - Rectangle moyen -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+                 data-ad-slot="XXXXXXXXXX"
+                 data-ad-format="rectangle"></ins>
+            <div class="ad-placeholder">📢 Emplacement publicitaire AdSense</div>
+        </div>
+
+        <section class="content-section container" id="about">
+            <h2 class="section-title">À propos d'EduCode</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: center;">
+                <div>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem; text-align: justify; line-height: 1.8;">
+                        🎯 <strong>EduCode</strong> est une plateforme éducative révolutionnaire dédiée à l'apprentissage gratuit de la programmation et des mathématiques. Notre mission est de démocratiser l'éducation en rendant les connaissances techniques accessibles à tous, partout dans le monde.
+                    </p>
+                    <p style="font-size: 1.1rem; text-align: justify; line-height: 1.8; color: #666;">
+                        💡 Nous croyons fermement que l'éducation de qualité ne devrait pas être un privilège. C'est pourquoi tous nos cours sont entièrement gratuits et conçus pour vous accompagner de débutant complet à développeur confirmé, grâce à des supports PDF interactifs et des formateurs experts.
+                    </p>
+                </div>
+                <div style="background: linear-gradient(135deg, #45B7D1, #4ECDC4); border-radius: 20px; padding: 2rem; color: white; text-align: center;">
+                    <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">🏆 Nos Statistiques</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold;">10K+</div>
+                            <div>Étudiants</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold;">500+</div>
+                            <div>Cours PDF</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold;">50+</div>
+                            <div>Formateurs</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold;">100%</div>
+                            <div>Gratuit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section container" id="contact">
+            <h2 class="section-title">Contactez nos Formateurs</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                💬 Vous avez des questions sur nos cours ? Besoin d'aide personnalisée ? Nos formateurs experts sont là pour vous accompagner dans votre apprentissage. Choisissez votre domaine et contactez directement un spécialiste !
+            </p>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prenom">👤 Prénom *</label>
+                            <input type="text" id="prenom" name="prenom" required placeholder="Votre prénom">
+                        </div>
+                        <div class="form-group">
+                            <label for="nom">👤 Nom *</label>
+                            <input type="text" id="nom" name="nom" required placeholder="Votre nom de famille">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">📧 Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="votre.email@exemple.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="domaine">🎯 Domaine de formation *</label>
+                        <select id="domaine" name="domaine" required>
+                            <option value="">-- Choisissez votre domaine --</option>
+                            <option value="mathematiques">📊 Mathématiques</option>
+                            <option value="java">☕ Java</option>
+                            <option value="javascript">🌐 JavaScript</option>
+                            <option value="python">🐍 Python</option>
+                            <option value="general">🎓 Formation générale</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="niveau">📈 Niveau actuel</label>
+                        <select id="niveau" name="niveau">
+                            <option value="">-- Sélectionnez votre niveau --</option>
+                            <option value="debutant">🆕 Débutant complet</option>
+                            <option value="intermediaire">📚 Intermédiaire</option>
+                            <option value="avance">🚀 Avancé</option>
+                            <option value="expert">🏆 Expert</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="objetif">🎯 Objectif d'apprentissage</label>
+                        <select id="objectif" name="objectif">
+                            <option value="">-- Quel est votre objectif ? --</option>
+                            <option value="reconversion">🔄 Reconversion professionnelle</option>
+                            <option value="complement">📈 Complément de formation</option>
+                            <option value="passion">❤️ Passion personnelle</option>
+                            <option value="etudes">🎓 Études académiques</option>
+                            <option value="projet">💼 Projet professionnel</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">💬 Votre message *</label>
+                        <textarea id="message" name="message" required placeholder="Décrivez votre besoin, vos questions, ou ce sur quoi vous souhaitez être accompagné. Plus votre message sera détaillé, mieux notre formateur pourra vous aider ! 
+
+Par exemple :
+- Difficultés rencontrées
+- Objectifs spécifiques 
+- Disponibilités pour un suivi
+- Projets en cours
+
+N'hésitez pas à être précis, nous sommes là pour vous aider ! 😊"></textarea>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button type="submit" class="submit-button">
+                            ✉️ Envoyer ma demande
+                        </button>
+                    </div>
+
+                    <div id="successMessage" class="success-message">
+                        ✅ Votre message a été envoyé avec succès ! Un formateur vous contactera sous 24h.
+                    </div>
+
+                    <div id="errorMessage" class="error-message">
+                        ❌ Erreur lors de l'envoi. Veuillez réessayer ou nous contacter directement.
+                    </div>
+                </form>
+
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #e0e0e0;">
+                    <h3 style="text-align: center; color: #2c3e50; margin-bottom: 2rem;">📞 Autres moyens de contact</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                        <div style="text-align: center; padding: 1.5rem; background: rgba(69, 183, 209, 0.1); border-radius: 15px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📧</div>
+                            <h4>Email direct</h4>
+                            <p>contact@educode.com</p>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: rgba(78, 205, 196, 0.1); border-radius: 15px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+                            <h4>Chat en direct</h4>
+                            <p>Disponible 24h/24</p>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: rgba(255, 107, 107, 0.1); border-radius: 15px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🚀</div>
+                            <h4>Réponse rapide</h4>
+                            <p>Sous 24 heures</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🎓 EduCode</h3>
+                    <p>Votre plateforme d'apprentissage gratuite pour la programmation et les mathématiques.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>📚 Cours disponibles</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 0.5rem 0;">📊 Mathématiques</li>
+                        <li style="margin: 0.5rem 0;">☕ Java</li>
+                        <li style="margin: 0.5rem 0;">🌐 JavaScript</li>
+                        <li style="margin: 0.5rem 0;">🐍 Python</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>🔗 Liens utiles</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 0.5rem 0;"><a href="#accueil" style="color: #45B7D1; text-decoration: none;">Accueil</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="#cours" style="color: #45B7D1; text-decoration: none;">Nos cours</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="#about" style="color: #45B7D1; text-decoration: none;">À propos</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="#contact" style="color: #45B7D1; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>📧 Contact</h3>
+                    <p>Email: contact@educode.com</p>
+                    <p>Disponible 24h/24 - 7j/7</p>
+                    <p>Réponse sous 24h garantie</p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 2rem; margin-top: 2rem;">
+                <p>&copy; 2025 EduCode. Tous droits réservés. | 🎯 Cours gratuits pour tous | 🚀 Apprenez sans limites</p>
+                <p>💡 Alimenté par la passion d'enseigner et l'innovation pédagogique</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données des cours stockées en mémoire
+        let coursesData = {
+            math: { title: "Mathématiques", progress: 0, files: [] },
+            java: { title: "Java", progress: 0, files: [] },
+            js: { title: "JavaScript", progress: 0, files: [] },
+            python: { title: "Python", progress: 0, files: [] }
+        };
+
+        // Configuration base de données (Supabase - gratuit et open source)
+        const SUPABASE_URL = 'https://your-project.supabase.co'; // Remplacez par votre URL
+        const SUPABASE_KEY = 'your-anon-key'; // Remplacez par votre clé
+
+        // Menu mobile
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Gestion des fichiers PDF
+        document.querySelectorAll('.pdf-upload-area').forEach(area => {
+            const fileInput = area.querySelector('.file-input');
+            const uploadedFilesDiv = area.querySelector('.uploaded-files');
+            const courseType = area.dataset.courseType;
+
+            // Drag & Drop
+            area.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                area.classList.add('dragover');
+            });
+
+            area.addEventListener('dragleave', () => {
+                area.classList.remove('dragover');
+            });
+
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('dragover');
+                const files = Array.from(e.dataTransfer.files).filter(file => file.type === 'application/pdf');
+                handleFiles(files, courseType, uploadedFilesDiv);
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                handleFiles(files, courseType, uploadedFilesDiv);
+            });
+        });
+
+        function handleFiles(files, courseType, container) {
+            files.forEach(file => {
+                if (file.type === 'application/pdf') {
+                    const fileReader = new FileReader();
+                    fileReader.onload = function(e) {
+                        const fileData = {
+                            name: file.name,
+                            data: e.target.result,
+                            type: courseType,
+                            uploadDate: new Date().toISOString()
+                        };
+
+                        // Ajouter à la liste des fichiers
+                        coursesData[courseType].files.push(fileData);
+                        displayFile(fileData, container, courseType);
+                        updateProgress(courseType);
+                    };
+                    fileReader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function displayFile(fileData, container, courseType) {
+            const fileDiv = document.createElement('div');
+            fileDiv.style.cssText = `
+                background: white;
+                padding: 1rem;
+                margin: 0.5rem 0;
+                border-radius: 10px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                transition: all 0.3s ease;
+            `;
+            
+            fileDiv.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 1.5rem;">📄</span>
+                    <span style="font-weight: 500; color: #2c3e50;">${fileData.name}</span>
+                </div>
+                <div>
+                    <button onclick="openPdf('${fileData.name}', '${fileData.data}')" 
+                            style="background: #45B7D1; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; margin-right: 0.5rem; transition: all 0.3s ease;">
+                        👁️ Voir
+                    </button>
+                    <button onclick="removeFile('${courseType}', '${fileData.name}', this.closest('div').parentElement)" 
+                            style="background: #e74c3c; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; transition: all 0.3s ease;">
+                        🗑️ Supprimer
+                    </button>
+                </div>
+            `;
+
+            fileDiv.addEventListener('mouseenter', () => {
+                fileDiv.style.transform = 'translateY(-2px)';
+                fileDiv.style.boxShadow = '0 5px 20px rgba(0,0,0,0.15)';
+            });
+
+            fileDiv.addEventListener('mouseleave', () => {
+                fileDiv.style.transform = 'translateY(0)';
+                fileDiv.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            });
+
+            container.appendChild(fileDiv);
+        }
+
+        function openPdf(filename, data) {
+            const pdfViewer = document.getElementById('pdfViewer');
+            const pdfFrame = document.getElementById('pdfFrame');
+            const pdfTitle = document.getElementById('pdfTitle');
+
+            pdfTitle.textContent = `📖 ${filename}`;
+            pdfFrame.src = data;
+            pdfViewer.style.display = 'block';
+            pdfViewer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closePdfViewer() {
+            document.getElementById('pdfViewer').style.display = 'none';
+        }
+
+        function removeFile(courseType, filename, element) {
+            if (confirm(`Êtes-vous sûr de vouloir supprimer "${filename}" ?`)) {
+                coursesData[courseType].files = coursesData[courseType].files.filter(f => f.name !== filename);
+                element.remove();
+                updateProgress(courseType);
+            }
+        }
+
+        function updateProgress(courseType) {
+            const course = coursesData[courseType];
+            const fileCount = course.files.length;
+            const progress = Math.min(fileCount * 20, 100); // 20% par fichier, max 100%
+            
+            course.progress = progress;
+            const progressBar = document.querySelector(`[data-course="${courseType}"] .progress-fill`);
+            if (progressBar) {
+                progressBar.style.width = progress + '%';
+            }
+        }
+
+        // Gestion du formulaire de contact
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitButton = e.target.querySelector('.submit-button');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Désactiver le bouton et changer le texte
+            submitButton.disabled = true;
+            submitButton.innerHTML = '⏳ Envoi en cours...';
+            
+            // Cacher les messages précédents
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+
+            // Récupérer les données du formulaire
+            const formData = new FormData(e.target);
+            const contactData = {
+                prenom: formData.get('prenom'),
+                nom: formData.get('nom'),
+                email: formData.get('email'),
+                domaine: formData.get('domaine'),
+                niveau: formData.get('niveau'),
+                objectif: formData.get('objectif'),
+                message: formData.get('message'),
+                date_creation: new Date().toISOString(),
+                status: 'nouveau'
+            };
+
+            try {
+                // Simulation d'envoi vers Supabase (base de données gratuite)
+                // Remplacez par votre vraie API Supabase
+                const response = await simulateAPICall(contactData);
+                
+                if (response.success) {
+                    successMessage.style.display = 'block';
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+                    e.target.reset(); // Réinitialiser le formulaire
+                } else {
+                    throw new Error('Erreur API');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                errorMessage.style.display = 'block';
+                errorMessage.scrollIntoView({ behavior: 'smooth' });
+            } finally {
+                // Réactiver le bouton
+                submitButton.disabled = false;
+                submitButton.innerHTML = '✉️ Envoyer ma demande';
+            }
+        });
+
+        // Simulation d'appel API (remplacez par votre vraie API)
+        async function simulateAPICall(data) {
+            // Simulation d'un délai d'API
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            // Sauvegarder temporairement en localStorage pour la démo
+            const contacts = JSON.parse(localStorage.getItem('educode_contacts') || '[]');
+            contacts.push({ ...data, id: Date.now() });
+            localStorage.setItem('educode_contacts', JSON.stringify(contacts));
+            
+            console.log('Données de contact sauvegardées:', data);
+            
+            // Simule un succès (90% de chance)
+            return { success: Math.random() > 0.1 };
+        }
+
+        // Vraie intégration Supabase (décommentez et configurez)
+        /*
+        async function sendToSupabase(data) {
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/contacts`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_KEY,
+                        'Authorization': `Bearer ${SUPABASE_KEY}`
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Erreur réseau');
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('Erreur Supabase:', error);
+                throw error;
+            }
+        }
+        */
+
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Initialisation AdSense
+        function initializeAdSense() {
+            try {
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (e) {
+                console.log('AdSense not loaded yet');
+            }
+        }
+
+        // Sauvegarde automatique des données
+        function saveData() {
+            const data = JSON.stringify(coursesData);
+            console.log('Données sauvegardées:', data);
+        }
+
+        setInterval(saveData, 30000); // Sauvegarde toutes les 30 secondes
+
+        // Messages d'accueil personnalisés
+        const welcomeMessages = [
+            "🎉 Bienvenue sur EduCode ! Prêt à apprendre ?",
+            "🚀 Commencez votre voyage d'apprentissage dès maintenant !",
+            "💡 Des milliers d'étudiants nous font déjà confiance !",
+            "🎯 Atteignez vos objectifs avec nos cours gratuits !"
+        ];
+
+        // Afficher un message d'accueil aléatoire
+        setTimeout(() => {
+            const randomMessage = welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)];
+            if (Notification.permission === 'granted') {
+                new Notification('EduCode', { body: randomMessage, icon: '🎓' });
+            }
+        }, 3000);
+
+        // Demander la permission pour les notifications
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+
+        console.log('🎓 EduCode - Plateforme d\'apprentissage gratuite chargée avec succès !');
+    </script>
+</body>
+</html>
